@@ -1,0 +1,329 @@
+﻿@model RentAFit.Models.Product
+
+@{
+    ViewBag.Title = Model.Title;
+}
+
+<style>
+    .product-image-container {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        position: relative;
+    }
+
+    .product-img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    .badge-luxury {
+        background-color: #1a1a1a;
+        color: white;
+        padding: 8px 16px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 1px;
+        font-size: 0.8rem;
+        border-radius: 4px;
+    }
+
+    .badge-replica {
+        background-color: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeeba;
+    }
+
+    .booking-card {
+        background: white;
+        border: 1px solid #eee;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        position: sticky;
+        top: 100px;
+    }
+
+    .price-large {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1a1a1a;
+    }
+
+    .form-label-small {
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: #666;
+        margin-bottom: 5px;
+    }
+
+    .form-control-custom {
+        border: 1px solid #ddd;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+        .form-control-custom:focus {
+            border-color: #1a1a1a;
+            box-shadow: none;
+        }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.1rem;
+        padding-top: 15px;
+        border-top: 1px dashed #ddd;
+        margin-top: 20px;
+        font-weight: 700;
+    }
+
+    .btn-rent-now {
+        background-color: #1a1a1a;
+        color: white;
+        width: 100%;
+        padding: 15px;
+        font-weight: 700;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        margin-top: 20px;
+        transition: transform 0.2s;
+        border: none;
+    }
+
+        .btn-rent-now:hover {
+            background-color: #333;
+            transform: translateY(-2px);
+        }
+
+        .btn-rent-now:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+    .lender-info {
+        display: flex;
+        align-items: center;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+
+    .lender-avatar {
+        width: 50px;
+        height: 50px;
+        background-color: #f0f0f0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: #555;
+        margin-right: 15px;
+    }
+</style>
+
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")" class="text-muted text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a href="#" class="text-muted text-decoration-none">@(Model.Category != null ? Model.Category.CategoryName : "Collection")</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5">
+        <div class="col-lg-7">
+            <div class="product-image-container mb-5">
+                <img src="@Url.Content(string.IsNullOrEmpty(Model.ImageURL) ? "~/Content/Images/default.jpg" : Model.ImageURL)" class="product-img" alt="@Model.Title">
+            </div>
+
+            <div class="d-flex align-items-center mb-3">
+                @if (!string.IsNullOrEmpty(Model.Brand))
+                {
+                    <span class="badge-luxury me-2">@Model.Brand</span>
+                }
+                <span class="badge @(Model.ProductType == "Original" ? "bg-success" : "badge-replica") bg-opacity-75 p-2 rounded">
+                    @Model.ProductType
+                </span>
+            </div>
+
+            <h1 class="fw-bold mb-3">@Model.Title</h1>
+
+            <div class="mb-4">
+                <h5 class="fw-bold">Description</h5>
+                <p class="text-muted" style="line-height: 1.8;">@Model.Description</p>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-6">
+                    <small class="text-muted text-uppercase">Size</small>
+                    <p class="fw-bold fs-5">@Model.Size</p>
+                </div>
+                <div class="col-6">
+                    <small class="text-muted text-uppercase">Category</small>
+                    <p class="fw-bold fs-5">@(Model.Category != null ? Model.Category.CategoryName : "General")</p>
+                </div>
+            </div>
+
+            <div class="lender-info">
+                <div class="lender-avatar">
+                    @if (Model.User != null && !string.IsNullOrEmpty(Model.User.FullName))
+                    {
+                        @Model.User.FullName.Substring(0, 1)
+                    }
+                    else
+                    {
+                        <span>U</span>
+                    }
+                </div>
+                <div>
+                    <small class="text-muted">Listed by Partner</small>
+                    <h6 class="mb-0 fw-bold">@(Model.User != null ? Model.User.FullName : "Unknown User")</h6>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-lg rounded-3 sticky-top" style="top: 100px;">
+                <div class="card-body p-4">
+                    <h3 class="fw-bold mb-0">Rs. @Model.PricePerDay <small class="text-muted fs-6 fw-normal">/ day</small></h3>
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="fas fa-tag text-warning me-2"></i>
+                        <small class="text-muted">Retail Value: Rs. @Model.RetailPrice</small>
+                    </div>
+
+                    @using (Html.BeginForm("ConfirmBooking", "Renter", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("ProductID", Model.ProductID)
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="small fw-bold text-muted">CHECK-IN</label>
+                                <input type="date" id="StartDate" name="StartDate" class="form-control bg-light border-0" required />
+                            </div>
+                            <div class="col-6">
+                                <label class="small fw-bold text-muted">CHECK-OUT</label>
+                                <input type="date" id="EndDate" name="EndDate" class="form-control bg-light border-0" required />
+                            </div>
+                        </div>
+
+                        <div class="bg-light p-3 rounded-3 mb-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted small">Rent Amount</span>
+                                <span class="fw-bold small" id="rentDisplay">Rs. 0</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted small">Refundable Deposit</span>
+                                <span class="fw-bold small text-success" id="depositDisplay">Rs. 0</span>
+                            </div>
+                            <hr class="my-2" />
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-dark">Total To Pay Now</span>
+                                <span class="fw-bold fs-5 text-dark" id="totalDisplay">Rs. 0</span>
+                            </div>
+                            <div class="mt-2 text-center">
+                                <small class="text-muted" style="font-size: 0.75rem;">
+                                    * Rs. <span id="refundText">0</span> will be returned to you after the item is returned safely.
+                                </small>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100 py-3 rounded-pill fw-bold shadow-sm">Request to Book</button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const startInput = document.getElementById("StartDate");
+        const endInput = document.getElementById("EndDate");
+
+        const pricePerDay = @Model.PricePerDay;
+        const retailPrice = @(Model.RetailPrice ?? 0);
+
+        function updatePrice() {
+            if (startInput.value && endInput.value) {
+                const start = new Date(startInput.value);
+                const end = new Date(endInput.value);
+
+                const diffTime = Math.abs(end - start);
+                let days = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                if(days === 0) days = 1;
+
+                if (end < start) {
+                    days = 0;
+                }
+
+                const rentAmount = days * pricePerDay;
+
+                let totalToPay = 0;
+                let refundable = 0;
+
+                if (rentAmount < retailPrice) {
+                    totalToPay = retailPrice;
+                    refundable = retailPrice - rentAmount;
+                } else {
+                    totalToPay = rentAmount;
+                    refundable = 0;
+                }
+
+                document.getElementById("rentDisplay").innerText = "Rs. " + rentAmount.toLocaleString();
+                document.getElementById("depositDisplay").innerText = "Rs. " + refundable.toLocaleString();
+                document.getElementById("totalDisplay").innerText = "Rs. " + totalToPay.toLocaleString();
+                document.getElementById("refundText").innerText = refundable.toLocaleString();
+            }
+        }
+
+        startInput.addEventListener("change", updatePrice);
+        endInput.addEventListener("change", updatePrice);
+    });
+        </script>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const startDateInput = document.getElementById("StartDate");
+        const endDateInput = document.getElementById("EndDate");
+        const dayCountDisplay = document.getElementById("dayCount");
+        const baseCostDisplay = document.getElementById("baseCost");
+        const totalDisplay = document.getElementById("totalDisplay");
+        const pricePerDay = parseFloat(document.getElementById("pricePerDay").value);
+
+        function calculateTotal() {
+            const start = new Date(startDateInput.value);
+            const end = new Date(endDateInput.value);
+
+            if (startDateInput.value) {
+                endDateInput.min = startDateInput.value;
+            }
+
+            if (start && end && end >= start) {
+                const diffTime = Math.abs(end - start);
+                let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                if (diffDays === 0) diffDays = 1;
+
+                const totalCost = diffDays * pricePerDay;
+
+                dayCountDisplay.innerText = diffDays + " days";
+                baseCostDisplay.innerText = "Rs. " + totalCost;
+                totalDisplay.innerText = "Rs. " + totalCost;
+            } else {
+                dayCountDisplay.innerText = "0 days";
+                baseCostDisplay.innerText = "Rs. 0";
+                totalDisplay.innerText = "Rs. 0";
+            }
+        }
+
+        startDateInput.addEventListener("change", calculateTotal);
+        endDateInput.addEventListener("change", calculateTotal);
+    });
+</script>

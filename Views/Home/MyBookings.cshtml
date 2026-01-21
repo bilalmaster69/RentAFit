@@ -1,0 +1,182 @@
+﻿@model IEnumerable<RentAFit.Models.Rental>
+
+@{
+    ViewBag.Title = "My Wardrobe";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #f8f9fa;
+    }
+
+    .dashboard-header {
+        background-color: white;
+        padding: 40px 0;
+        border-bottom: 1px solid #eee;
+        margin-bottom: 30px;
+    }
+
+    .rental-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        transition: transform 0.2s;
+        border: 1px solid #eee;
+        position: relative;
+    }
+
+        .rental-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+    .rental-img {
+        width: 140px;
+        height: 140px;
+        object-fit: cover;
+    }
+
+    .rental-info {
+        padding: 20px;
+        flex-grow: 1;
+    }
+
+    .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    /* STATUS COLORS */
+    .status-active {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .status-pending {
+        background-color: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeeba;
+    }
+
+    .status-cancelled {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .status-completed {
+        background-color: #e2e3e5;
+        color: #383d41;
+        border: 1px solid #d6d8db;
+    }
+
+    .price-tag {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #1a1a1a;
+    }
+
+    .date-row {
+        color: #666;
+        font-size: 0.9rem;
+        margin-top: 5px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+</style>
+
+<div class="dashboard-header text-center">
+    <h2>My Wardrobe</h2>
+    <p class="text-muted">Manage your upcoming and past rentals</p>
+</div>
+
+<div class="container">
+    @if (!Model.Any())
+    {
+        <div class="text-center" style="margin-top: 50px;">
+            <div style="font-size: 50px; color: #ddd; margin-bottom: 20px;">
+                <i class="fas fa-tshirt"></i>
+            </div>
+            <h4 class="text-muted">Your wardrobe is empty.</h4>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-dark mt-3">Start Browsing</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-9 offset-md-1">
+                @foreach (var item in Model)
+                {
+                    string statusClass = "status-active"; // Default
+
+                    // FIX 1: Changed RentalStatus to Status
+                    if (item.Status == "Pending") { statusClass = "status-pending"; }
+                    else if (item.Status == "Cancelled") { statusClass = "status-cancelled"; }
+                    else if (item.Status == "Completed" || item.EndDate < DateTime.Today)
+                    {
+                        statusClass = "status-completed";
+                    }
+
+                    <div class="rental-card">
+                        @if (item.Product != null)
+                        {
+                            <img src="@Url.Content(item.Product.ImageURL ?? "~/Content/Images/default.jpg")" class="rental-img" />
+                        }
+                        else
+                        {
+                            <div class="rental-img" style="background:#eee;"></div>
+                        }
+
+                        <div class="rental-info">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 style="margin:0; font-weight:600;">
+                                        @if (item.Product != null)
+                                        {@item.Product.Title }
+                                    else
+                                    { <span>Unknown Item</span>}
+                                    </h5>
+                                    <div class="date-row">
+                                        <i class="far fa-calendar-alt"></i>
+                                        @item.StartDate.ToString("MMM dd") &rarr; @item.EndDate.ToString("MMM dd, yyyy")
+                                    </div>
+                                </div>
+
+                                <span class="status-badge @statusClass">
+                                    @if (item.EndDate < DateTime.Today && item.Status == "Active")
+                                    {
+                                        <span>Completed</span> }
+                                    else
+                                    {
+                                        @item.Status
+                                    }
+                                </span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-end mt-4">
+                                <div>
+                                    <small class="text-muted">Booking ID: #@item.RentalID</small>
+                                </div>
+                                <span class="price-tag">Rs. @item.TotalAmount</span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

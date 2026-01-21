@@ -1,0 +1,295 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - RentAFit</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, .navbar-brand {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .navbar-luxury {
+            background-color: #1a1a1a;
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-size: 0.95rem;
+            margin: 0 10px;
+            transition: 0.3s;
+        }
+
+            .nav-link:hover {
+                color: #c9a55c !important;
+            }
+
+        .search-header {
+            position: relative;
+            width: 350px;
+        }
+            .search-header input {
+                background: rgba(255,255,255,0.15);
+                border: 1px solid rgba(255,255,255,0.1);
+                color: white;
+                padding: 10px 20px;
+                padding-right: 50px;
+                border-radius: 50px;
+                width: 100%;
+                outline: none;
+                transition: all 0.3s;
+            }
+
+                .search-header input:focus {
+                    background: rgba(255,255,255,0.25);
+                    border-color: #c9a55c;
+                    box-shadow: 0 0 10px rgba(201, 165, 92, 0.3);
+                }
+
+                .search-header input::placeholder {
+                    color: rgba(255,255,255,0.6);
+                }
+
+        .search-btn-header {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+            .search-btn-header:hover {
+                color: #c9a55c;
+            }
+
+        @@media (min-width: 992px) {
+            .dropdown:hover .dropdown-menu {
+                display: block;
+                margin-top: 0;
+            }
+
+            .dropdown-menu {
+                margin-top: -2px !important;
+            }
+        }
+
+        footer {
+            background-color: #111;
+            color: white;
+            margin-top: auto;
+            padding-top: 60px;
+        }
+
+        .footer-link {
+            color: #888;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+            .footer-link:hover {
+                color: #c9a55c;
+                padding-left: 5px;
+            }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #222;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+            .social-btn:hover {
+                background: #c9a55c;
+                color: #111;
+            }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-luxury sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")">
+                RENT<span style="color: #c9a55c;">A</span>FIT
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+                <i class="fas fa-bars text-white"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="catDrop" data-bs-toggle="dropdown">
+                            <i class="fas fa-th-large me-1"></i> Collections
+                        </a>
+                        <ul class="dropdown-menu shadow border-0 p-3">
+                            <li><h6 class="dropdown-header text-uppercase small text-muted">Clothing</h6></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "Home", new { category = "Women" })#collection">Women's Wear</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "Home", new { category = "Formal" })#collection">Formal Wear</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "Home", new { category = "Party" })#collection">Party & Events</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "Home", new { category = "Bridal" })#collection">Bridal</a></li>
+
+                            <li><hr class="dropdown-divider"></li>
+                            <li><h6 class="dropdown-header text-uppercase small text-muted">Accessories</h6></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "Home", new { category = "Shoes" })#collection">Shoes</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "Home", new { category = "Watches" })#collection">Watches</a></li>
+                            <li><a class="dropdown-item" href="@Url.Action("Index", "Home", new { category = "Accessories" })#collection">All Accessories</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("About", "Home")">About</a></li>
+
+                    @if (Session["Role"] != null && Session["Role"].ToString() == "Renter")
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" href="@Url.Action("MyBookings", "Renter")">My Bookings</a>
+                        </li>
+                    }
+                </ul>
+
+                <div class="d-flex align-items-center">
+                    @using (Html.BeginForm("Index", "Home", FormMethod.Get, new { @class = "d-flex me-4" }))
+                    {
+                        <div class="search-header">
+                            <input type="text" name="query" placeholder="Search events, shoes, brands...">
+                            <button type="submit" class="search-btn-header"><i class="fas fa-search"></i></button>
+                        </div>
+                    }
+
+                    <a href="@Url.Action("Index", "Cart")" class="btn btn-outline-light rounded-pill px-3 me-2 position-relative" title="View Cart">
+                        <i class="fas fa-shopping-bag"></i>
+                        @if (Session["Cart"] != null && ((List<int>)Session["Cart"]).Count > 0)
+                        {
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light">
+                                @(((List<int>)Session["Cart"]).Count)
+                            </span>
+                        }
+                    </a>
+
+                    @if (Session["UserID"] == null)
+                    {
+                        <a href="@Url.Action("Login", "Account")" class="btn btn-sm btn-outline-light rounded-pill px-4 me-2">Login</a>
+                        <a href="@Url.Action("Register", "Account")" class="btn btn-sm btn-light rounded-pill px-4 fw-bold">Sign Up</a>
+                    }
+                    else
+                    {
+                        <div class="dropdown">
+                            <a class="btn btn-outline-light rounded-pill px-3 dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle me-1"></i> @Session["FullName"]
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                                @if (Session["Role"].ToString() == "Lender")
+                                {
+                                    <li><a class="dropdown-item" href="@Url.Action("Dashboard", "Lender")">Partner Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("AddProduct", "Lender")">List New Item</a></li>
+                                }
+                                else if (Session["Role"].ToString() == "Renter")
+                                {
+                                    <li><a class="dropdown-item" href="@Url.Action("Dashboard", "Renter")">My Dashboard</a></li>
+                                    <li><a class="dropdown-item" href="@Url.Action("MyBookings", "Renter")">My Bookings</a></li>
+                                }
+                                else
+                                {
+                                    <li><a class="dropdown-item" href="@Url.Action("Dashboard", "Admin")">Admin Panel</a></li>
+                                }
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="@Url.Action("Logout", "Account")">Logout</a></li>
+                            </ul>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div style="flex: 1;">
+        @RenderBody()
+    </div>
+
+    <footer>
+        <div class="container pb-5">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="mb-3 text-white">RentAFit<span style="color: #c9a55c;">.</span></h3>
+                    <p class="text-white-50" style="font-size: 0.9rem; line-height: 1.6;">
+                        Redefining luxury fashion. We provide a sustainable, premium rental platform connecting wardrobe owners with fashion lovers.
+                    </p>
+                    <div class="mt-4">
+                        <a href="https://www.instagram.com" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com" target="_blank" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank" class="social-btn"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 offset-lg-1 col-6 mb-4">
+                    <h6 class="text-uppercase fw-bold mb-3 text-white" style="letter-spacing: 1px;">Shop</h6>
+                    <a href="@Url.Action("Index", "Home", new { category = "Formal" })#collection" class="footer-link">Formal Wear</a>
+                    <a href="@Url.Action("Index", "Home", new { category = "Party" })#collection" class="footer-link">Party Outfits</a>
+                    <a href="@Url.Action("Index", "Home", new { category = "Bridal" })#collection" class="footer-link">Bridal Wear</a>
+                    <a href="@Url.Action("Index", "Home", new { category = "Shoes" })#collection" class="footer-link">Shoes & Accessories</a>
+                </div>
+
+                <div class="col-lg-2 col-6 mb-4">
+                    <h6 class="text-uppercase fw-bold mb-3 text-white" style="letter-spacing: 1px;">Support</h6>
+                    <a href="@Url.Action("Contact", "Home")" class="footer-link">Help Center</a>
+                    <a href="@Url.Action("Terms", "Home")" class="footer-link">Terms of Service</a>
+                    <a href="@Url.Action("Privacy", "Home")" class="footer-link">Privacy Policy</a>
+                    <a href="@Url.Action("Contact", "Home")" class="footer-link">Contact Us</a>
+                </div>
+
+                <div class="col-lg-3 mb-4">
+                    <h6 class="text-uppercase fw-bold mb-3 text-white" style="letter-spacing: 1px;">Newsletter</h6>
+                    <p class="text-white-50 small">Get the latest trends and offers.</p>
+                    <div class="input-group">
+                        <input type="text" class="form-control border-0" placeholder="Your Email">
+                        <button class="btn btn-light"><i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-black py-3">
+            <div class="container text-center text-white-50 small">
+                &copy; @DateTime.Now.Year RentAFit Inc. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

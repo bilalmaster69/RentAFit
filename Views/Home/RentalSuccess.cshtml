@@ -1,0 +1,175 @@
+﻿@model RentAFit.Models.Rental
+
+@{
+    ViewBag.Title = "Order Confirmed";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #fdfdfd;
+        text-align: center;
+    }
+
+    .receipt-card {
+        background: white;
+        max-width: 500px;
+        margin: 50px auto;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        border: 1px solid #f0f0f0;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .receipt-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #56ab2f, #a8e063);
+        }
+
+    h1 {
+        color: #1a1a1a;
+        font-weight: 600;
+        margin-top: 20px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px dashed #eee;
+        color: #555;
+    }
+
+    .total-row {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #1a1a1a;
+    }
+
+    .btn-continue {
+        background-color: #1a1a1a;
+        color: white;
+        padding: 15px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 30px;
+        transition: transform 0.3s, box-shadow 0.3s;
+        font-weight: 500;
+    }
+
+        .btn-continue:hover {
+            background-color: #333;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            color: white;
+            text-decoration: none;
+        }
+
+    .checkmark-circle {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto;
+        border-radius: 50%;
+        display: block;
+        stroke-width: 2;
+        stroke: #56ab2f;
+        stroke-miterlimit: 10;
+        box-shadow: inset 0px 0px 0px #56ab2f;
+        animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+    }
+
+    .checkmark-check {
+        transform-origin: 50% 50%;
+        stroke-dasharray: 48;
+        stroke-dashoffset: 48;
+        animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+    }
+    @@keyframes stroke {
+        100% {
+            stroke-dashoffset: 0;
+        }
+    }
+
+    @@keyframes scale {
+        0%, 100% {
+            transform: none;
+        }
+
+        50% {
+            transform: scale3d(1.1, 1.1, 1);
+        }
+    }
+
+    @@keyframes fill {
+        100% {
+            box-shadow: inset 0px 0px 0px 60px #56ab2f;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="receipt-card">
+
+        <svg class="checkmark-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+            <circle class="checkmark-circle-bg" cx="26" cy="26" r="25" fill="none" />
+            <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" stroke="#fff" stroke-width="4" />
+        </svg>
+
+        <h1>Booking Confirmed!</h1>
+        <p class="text-muted">Your request has been sent to the lender.</p>
+
+        <div style="margin-top: 30px; text-align: left;">
+            <div class="summary-row">
+                <span>Start Date</span>
+                <strong>@Model.StartDate.ToShortDateString()</strong>
+            </div>
+            <div class="summary-row">
+                <span>End Date</span>
+                <strong>@Model.EndDate.ToShortDateString()</strong>
+            </div>
+            <div class="summary-row">
+                <span>Booking ID</span>
+                <strong>#@Model.RentalID</strong>
+            </div>
+
+            <div class="total-row">
+                <span>Total Paid</span>
+                <span style="color: #56ab2f;">Rs. @Model.TotalAmount</span>
+            </div>
+        </div>
+
+        <a href="@Url.Action("Index")" class="btn-continue">
+            Continue Shopping &rarr;
+        </a>
+    </div>
+</div>
+
+<audio id="successSound" src="https://assets.mixkit.co/sfx/preview/mixkit-software-interface-start-2574.mp3" preload="auto"></audio>
+
+<script>
+    window.onload = function () {
+        var audio = document.getElementById("successSound");
+        var playPromise = audio.play();
+
+        if (playPromise !== undefined) {
+            playPromise.then(_ => {
+            })
+                .catch(error => {
+                    console.log("Audio autoplay blocked by browser policy.");
+                });
+        }
+    };
+</script>

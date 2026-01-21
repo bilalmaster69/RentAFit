@@ -1,0 +1,178 @@
+﻿@model IEnumerable<RentAFit.Models.Product>
+
+@{ ViewBag.Title = "Home"; }
+
+<div class="container-fluid p-0 mb-0">
+    <div class="position-relative" style="height: 85vh; background: url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;">
+        <div class="position-absolute w-100 h-100" style="background: linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.2));"></div>
+
+        <div class="container h-100 position-relative">
+            <div class="d-flex flex-column justify-content-center h-100 text-white col-lg-7">
+                <span class="text-uppercase fw-bold text-warning mb-3" style="letter-spacing: 3px; font-size: 0.9rem;">Premium Rental Platform</span>
+                <h1 class="display-3 fw-bold mb-4" style="font-family: 'Playfair Display', serif; line-height: 1.2;">Unlock Your Dream Wardrobe.</h1>
+                <p class="lead mb-5 text-white-50 pe-lg-5">Why buy when you can rent? Access thousands of designer pieces for weddings, parties, and everyday luxury at a fraction of the retail price.</p>
+                <div class="d-flex gap-3">
+                    <a href="#collection" class="btn btn-light btn-lg rounded-pill px-5 fw-bold shadow-lg">Explore Collection</a>
+                    <a href="@Url.Action("About", "Home")" class="btn btn-outline-light btn-lg rounded-pill px-5">How it Works</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-white py-5 my-5">
+    <div class="container py-lg-5">
+        <div class="text-center mb-5">
+            <h6 class="text-uppercase text-warning fw-bold" style="letter-spacing: 2px;">Simple & Seamless</h6>
+            <h2 class="display-5 fw-bold" style="font-family: 'Playfair Display', serif;">How RentAFit Works</h2>
+        </div>
+
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="p-4">
+                    <span class="d-inline-block bg-light rounded-circle p-4 mb-4 shadow-sm">
+                        <i class="fas fa-search fa-3x" style="color: #c9a55c;"></i>
+                    </span>
+                    <h4 class="fw-bold mb-3">1. Find Your Look</h4>
+                    <p class="text-muted px-lg-4">Browse our curated collection of designer dresses, suits, and accessories using smart filters.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 position-relative">
+                    <span class="d-inline-block bg-light rounded-circle p-4 mb-4 shadow-sm">
+                        <i class="far fa-calendar-check fa-3x" style="color: #c9a55c;"></i>
+                    </span>
+                    <h4 class="fw-bold mb-3">2. Book & Wear</h4>
+                    <p class="text-muted px-lg-4">Select your dates. The item arrives dry-cleaned and ready to wear for your special event.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4">
+                    <span class="d-inline-block bg-light rounded-circle p-4 mb-4 shadow-sm">
+                        <i class="fas fa-box-open fa-3x" style="color: #c9a55c;"></i>
+                    </span>
+                    <h4 class="fw-bold mb-3">3. Easy Return</h4>
+                    <p class="text-muted px-lg-4">Done wearing? Just pack it up. We handle the cleaning and dry-cleaning. No hassle.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid p-0 mb-5">
+    <div class="row g-0">
+        <div class="col-lg-6 order-lg-2" style="min-height: 500px;">
+            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=2070&auto=format&fit=crop"
+                 class="w-100 h-100"
+                 style="object-fit: cover;" alt="Luxury Fashion Lifestyle">
+        </div>
+        <div class="col-lg-6 order-lg-1 bg-light d-flex align-items-center">
+            <div class="p-5 m-lg-5">
+                <h6 class="text-uppercase text-warning fw-bold mb-3" style="letter-spacing: 2px;">The Smarter Way to Dress</h6>
+                <h2 class="display-4 fw-bold mb-4" style="font-family: 'Playfair Display', serif;">Sustainable Luxury,<br> Delivered.</h2>
+                <p class="lead text-muted mb-5">Stop buying clothes you only wear once. Renting is better for your wallet and better for the planet. Experience the thrill of a new outfit every time without the guilt.</p>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3 fa-lg"></i>
+                            <span class="fw-bold">No Dry Cleaning Costs</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3 fa-lg"></i>
+                            <span class="fw-bold">100% Authentic Brands</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3 fa-lg"></i>
+                            <span class="fw-bold">Verified Lenders</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle text-success me-3 fa-lg"></i>
+                            <span class="fw-bold">Secure Payments</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="@Url.Action("Register", "Account")" class="btn btn-dark btn-lg rounded-pill px-5">Join the Revolution</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="collection" class="container mb-5 py-5">
+
+    <div class="text-center mb-5">
+        <h2 class="fw-bold display-5" style="font-family: 'Playfair Display', serif;">Explore The Collection</h2>
+        <div style="width: 60px; height: 3px; background: #c9a55c; margin: 20px auto;"></div>
+        <p class="text-muted fs-5">Handpicked items for your next event.</p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-5 justify-content-center">
+        <a href="@Url.Action("Index", "Home")#collection" class="btn @(ViewBag.CurrentCategory == null ? "btn-dark" : "btn-outline-dark") rounded-pill px-4">All</a>
+        <a href="@Url.Action("Index", "Home", new { category = "Formal" })#collection" class="btn @(ViewBag.CurrentCategory == "Formal" ? "btn-dark" : "btn-outline-dark") rounded-pill px-4">Formal</a>
+        <a href="@Url.Action("Index", "Home", new { category = "Party" })#collection" class="btn @(ViewBag.CurrentCategory == "Party" ? "btn-dark" : "btn-outline-dark") rounded-pill px-4">Party</a>
+        <a href="@Url.Action("Index", "Home", new { category = "Bridal" })#collection" class="btn @(ViewBag.CurrentCategory == "Bridal" ? "btn-dark" : "btn-outline-dark") rounded-pill px-4">Bridal</a>
+
+        <a href="@Url.Action("Index", "Home", new { category = "Women" })#collection" class="btn @(ViewBag.CurrentCategory == "Women" ? "btn-dark" : "btn-outline-dark") rounded-pill px-4">Women's</a>
+
+        <a href="@Url.Action("Index", "Home", new { category = "Men" })#collection" class="btn @(ViewBag.CurrentCategory == "Men" ? "btn-dark" : "btn-outline-dark") rounded-pill px-4">Men's</a>
+        <a href="@Url.Action("Index", "Home", new { category = "Shoes" })#collection" class="btn @(ViewBag.CurrentCategory == "Shoes" ? "btn-dark" : "btn-outline-dark") rounded-pill px-4">Shoes</a>
+        <a href="@Url.Action("Index", "Home", new { category = "Watches" })#collection" class="btn @(ViewBag.CurrentCategory == "Watches" ? "btn-dark" : "btn-outline-dark") rounded-pill px-4">Watches</a>
+        <a href="@Url.Action("Index", "Home", new { category = "Accessories" })#collection" class="btn @(ViewBag.CurrentCategory == "Accessories" ? "btn-dark" : "btn-outline-dark") rounded-pill px-4">All Accessories</a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <a href="@Url.Action("Details", "Home", new { id = item.ProductID })" class="text-decoration-none">
+                    <div class="card border-0 shadow-sm h-100 product-card-hover" style="transition: transform 0.3s, box-shadow 0.3s;">
+                        <div class="position-relative overflow-hidden rounded-top" style="height: 350px;">
+                            <img src="@Url.Content(string.IsNullOrEmpty(item.ImageURL) ? "~/Content/Images/default.jpg" : item.ImageURL)"
+                                 class="w-100 h-100" style="object-fit: cover;" alt="@item.Title">
+
+                            @if (!string.IsNullOrEmpty(item.Brand))
+                            {
+                                <div class="position-absolute bottom-0 start-0 bg-white px-3 py-1 fw-bold small m-3 rounded shadow-sm" style="letter-spacing: 1px;">
+                                    @item.Brand
+                                </div>
+                            }
+                        </div>
+                        <div class="card-body">
+                            <h6 class="text-muted text-uppercase small mb-1">@(item.Category != null ? item.Category.CategoryName : "Fashion")</h6>
+                            <h5 class="fw-bold text-dark text-truncate" style="font-family: 'Playfair Display', serif;">@item.Title</h5>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="fw-bold fs-5 text-dark" style="color: #c9a55c !important;">Rs. @item.PricePerDay</span>
+                                <span class="btn btn-sm btn-outline-dark rounded-pill px-3">Rent Now</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center py-5">
+                <div class="p-5 bg-light rounded-3">
+                    <i class="fas fa-ghost fa-3x text-muted mb-3 opacity-25"></i>
+                    <h3 class="text-muted" style="font-family: 'Playfair Display', serif;">No items found.</h3>
+                    <a href="@Url.Action("Index", "Home")" class="btn btn-link text-dark fw-bold">View all items</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .product-card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+    }
+</style>

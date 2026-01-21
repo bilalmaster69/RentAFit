@@ -1,0 +1,131 @@
+﻿@model IEnumerable<RentAFit.Models.Rental>
+
+@{
+    ViewBag.Title = "My Wardrobe";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h2 class="fw-bold display-6" style="font-family: 'Playfair Display', serif;">My Bookings</h2>
+            <p class="text-muted">Track your active rentals and refund status.</p>
+        </div>
+        <div>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-outline-dark rounded-pill px-4">Browse More</a>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 bg-light rounded-3">
+            <i class="fas fa-shopping-bag fa-3x text-muted mb-3 opacity-25"></i>
+            <h4 class="text-muted">You haven't rented anything yet.</h4>
+            <a href="@Url.Action("Index", "Home")" class="btn btn-dark mt-3 rounded-pill px-4">Find an Outfit</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100 overflow-hidden">
+                        <div class="row g-0 h-100">
+                            <div class="col-4 bg-light">
+                                <img src="@Url.Content(string.IsNullOrEmpty(item.Product.ImageURL) ? "~/Content/Images/default.jpg" : item.Product.ImageURL)"
+                                     class="h-100 w-100" style="object-fit: cover;">
+                            </div>
+
+                            <div class="col-8">
+                                <div class="card-body h-100 d-flex flex-column justify-content-between">
+                                    <div>
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h5 class="fw-bold mb-0 text-truncate">@item.Product.Title</h5>
+
+                                            @if (item.Status == "Active")
+                                            {
+                                                <span class="badge bg-success bg-opacity-10 text-success">Active</span>
+                                            }
+                                            else if (item.Status == "Returned")
+                                            {
+                                                <span class="badge bg-secondary bg-opacity-10 text-secondary">Returned</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning bg-opacity-10 text-warning">@item.Status</span>
+                                            }
+                                        </div>
+
+                                        <p class="small text-muted mb-2">
+                                            <i class="far fa-calendar-alt me-1"></i>
+                                            @item.StartDate.ToString("MMM dd") - @item.EndDate.ToString("MMM dd")
+                                        </p>
+
+                                        <div class="bg-light p-2 rounded small mb-3">
+                                            <div class="d-flex justify-content-between">
+                                                <span>Total Paid:</span>
+                                                <span class="fw-bold">Rs. @item.TotalAmount</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between text-success">
+                                                <span>Refund Due:</span>
+                                                <span class="fw-bold">Rs. @(item.RefundableAmount ?? 0)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        @if (item.Status == "Returned")
+                                        {
+                                            <button type="button" class="btn btn-dark btn-sm w-100 rounded-pill" data-bs-toggle="modal" data-bs-target="#reviewModal-@item.RentalID">
+                                                <i class="fas fa-star me-1"></i> Rate Item
+                                            </button>
+                                        }
+                                        else if (item.Status == "Active")
+                                        {
+                                            <button class="btn btn-outline-secondary btn-sm w-100 rounded-pill" disabled>
+                                                Return in Progress
+                                            </button>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="reviewModal-@item.RentalID" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content border-0 shadow-lg">
+                            <div class="modal-header border-0">
+                                <h5 class="modal-title fw-bold">Rate @item.Product.Title</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                @using (Html.BeginForm("SubmitReview", "Renter", FormMethod.Post))
+                                {
+                                    @Html.Hidden("rentalId", item.RentalID)
+                                    <div class="mb-3 text-center">
+                                        <label class="form-label text-muted small">TAP TO RATE</label>
+                                        <div class="rating-input">
+                                            <select name="rating" class="form-select text-center fw-bold text-warning border-warning">
+                                                <option value="5">★★★★★ (Excellent)</option>
+                                                <option value="4">★★★★☆ (Good)</option>
+                                                <option value="3">★★★☆☆ (Average)</option>
+                                                <option value="2">★★☆☆☆ (Poor)</option>
+                                                <option value="1">★☆☆☆☆ (Terrible)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <textarea name="comment" class="form-control bg-light border-0" rows="3" placeholder="How was the fit? Write a review..." required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-dark w-100 rounded-pill fw-bold">Submit Review</button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

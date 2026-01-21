@@ -1,0 +1,219 @@
+﻿@{
+    ViewBag.Title = "Login";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    body {
+        background-color: #fff;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .login-split-container {
+        display: flex;
+        min-height: 85vh;
+        margin-top: 30px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        border-radius: 15px;
+        overflow: hidden;
+        margin-bottom: 50px;
+        border: 1px solid #f0f0f0;
+    }
+
+    .login-image-side {
+        flex: 1.3;
+        background: url('https://i.postimg.cc/SKYxV8D2/download.jpg') no-repeat center center;
+        background-size: cover;
+        position: relative;
+        display: none;
+    }
+
+        .login-image-side::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6));
+        }
+
+    .login-image-text {
+        position: absolute;
+        bottom: 60px;
+        left: 50px;
+        color: white;
+        z-index: 2;
+    }
+
+        .login-image-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .login-image-text p {
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+    .login-form-side {
+        flex: 1;
+        background: white;
+        padding: 60px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    @@media (min-width: 992px) {
+        .login-image-side {
+            display: block;
+        }
+    }
+
+    .login-header {
+        margin-bottom: 40px;
+    }
+
+        .login-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #888;
+            font-size: 1rem;
+        }
+
+    .input-group-luxury {
+        position: relative;
+        margin-bottom: 25px;
+    }
+
+        .input-group-luxury i {
+            position: absolute;
+            left: 0;
+            top: 15px;
+            color: #aaa;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+    .form-control-luxury {
+        width: 100%;
+        padding: 12px 15px 12px 35px; 
+        border: none;
+        border-bottom: 2px solid #eee;
+        border-radius: 0;
+        background-color: transparent;
+        font-size: 1rem;
+        transition: all 0.3s;
+        outline: none;
+        font-family: 'Poppins', sans-serif;
+    }
+
+        .form-control-luxury:focus {
+            border-bottom-color: #1a1a1a;
+        }
+
+            .form-control-luxury:focus + i {
+                color: #1a1a1a;
+            }
+
+    .btn-login-luxury {
+        background-color: #1a1a1a;
+        color: white;
+        width: 100%;
+        padding: 18px;
+        border-radius: 0; 
+        font-weight: 600;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        border: none;
+        margin-top: 30px;
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+
+        .btn-login-luxury:hover {
+            background-color: #333;
+            letter-spacing: 3px; 
+        }
+
+    .register-link-luxury {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 0.9rem;
+        color: #888;
+    }
+
+        .register-link-luxury a {
+            color: #1a1a1a;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+            .register-link-luxury a:hover {
+                border-bottom-color: #1a1a1a;
+            }
+</style>
+
+<div class="container">
+    <div class="login-split-container">
+        <div class="login-image-side">
+            <div class="login-image-text">
+                <h1>Welcome Back.</h1>
+                <p>Your luxury closet awaits.</p>
+            </div>
+        </div>
+
+        <div class="login-form-side">
+            <div class="login-header">
+                <h2>Welcome Back, Login!</h2>
+                <p>Continue to your Rent A Fit account.</p>
+            </div>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success" style="border-radius: 0;">@TempData["Success"]</div>
+            }
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger" style="border-radius: 0;">@ViewBag.Error</div>
+            }
+
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="input-group-luxury">
+                    <input type="email" name="Email" class="form-control-luxury" placeholder="Email Address" required />
+                    <i class="far fa-envelope"></i>
+                </div>
+
+                <div class="input-group-luxury">
+                    <input type="password" name="PasswordHash" class="form-control-luxury" placeholder="Password" required />
+                    <i class="fas fa-lock"></i>
+                </div>
+
+                <button type="submit" class="btn-login-luxury">LOGIN</button>
+            }
+
+            <div class="register-link-luxury">
+                New to Rent A Fit? <a href="@Url.Action("Register", "Account")">Create an account</a>
+            </div>
+        </div>
+    </div>
+</div>

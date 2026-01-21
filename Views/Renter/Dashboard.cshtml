@@ -1,0 +1,141 @@
+﻿@model IEnumerable<RentAFit.Models.Rental>
+
+@{
+    ViewBag.Title = "My Wardrobe";
+    string userInitials = Session["FullName"] != null ? Session["FullName"].ToString().Substring(0, 1) : "U";
+}
+
+<div class="container py-5">
+    <div class="row">
+
+        <div class="col-lg-3 mb-4">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-body text-center p-4">
+                    <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+                        @userInitials
+                    </div>
+                    <h5 class="fw-bold">@Session["FullName"]</h5>
+                    <p class="text-muted small">Renter Account</p>
+                    <hr />
+                    <div class="d-grid gap-2 text-start">
+                        <a href="@Url.Action("Dashboard", "Renter")" class="btn btn-dark btn-sm fw-bold"><i class="fas fa-tshirt me-2"></i> My Rentals</a>
+                        <a href="@Url.Action("Index", "Cart")" class="btn btn-white btn-sm text-muted"><i class="fas fa-shopping-bag me-2"></i> Cart</a>
+                        <a href="@Url.Action("Logout", "Account")" class="btn btn-white btn-sm text-danger"><i class="fas fa-sign-out-alt me-2"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold" style="font-family: 'Playfair Display', serif;">My Wardrobe</h2>
+                <a href="@Url.Action("Index", "Home")" class="btn btn-outline-dark rounded-pill btn-sm">Rent New Item</a>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="p-3 bg-white shadow-sm rounded border-start border-5 border-warning">
+                        <small class="text-muted text-uppercase fw-bold">Active Orders</small>
+                        <h3 class="fw-bold mb-0">@ViewBag.ActiveOrders</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-white shadow-sm rounded border-start border-5 border-success">
+                        <small class="text-muted text-uppercase fw-bold">Total Orders</small>
+                        <h3 class="fw-bold mb-0">@ViewBag.TotalOrders</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-3 bg-white shadow-sm rounded border-start border-5 border-dark">
+                        <small class="text-muted text-uppercase fw-bold">Total Spent</small>
+                        <h3 class="fw-bold mb-0">Rs. @ViewBag.TotalSpent</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0 py-3">
+                    <h5 class="mb-0 fw-bold">Order History</h5>
+                </div>
+                <div class="card-body p-0">
+                    @if (!Model.Any())
+                    {
+                        <div class="text-center py-5">
+                            <i class="fas fa-box-open fa-3x text-muted opacity-25 mb-3"></i>
+                            <h6 class="text-muted">You haven't rented anything yet.</h6>
+                            <a href="@Url.Action("Index", "Home")" class="btn btn-link text-dark fw-bold">Start exploring</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="bg-light">
+                                    <tr>
+                                        <th class="ps-4">Item</th>
+                                        <th>Dates</th>
+                                        <th>Status</th>
+                                        <th>Total</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td class="ps-4">
+                                                <div class="d-flex align-items-center">
+                                                    <img src="@Url.Content(item.Product != null && !string.IsNullOrEmpty(item.Product.ImageURL) ? item.Product.ImageURL : "~/Content/Images/default.jpg")"
+                                                         class="rounded" style="width: 50px; height: 50px; object-fit: cover; margin-right: 15px;" />
+                                                    <div>
+                                                        <div class="fw-bold text-dark">@(item.Product != null ? item.Product.Title : "Unknown Item")</div>
+                                                        <small class="text-muted">Order #@item.RentalID</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <small class="d-block text-muted">Start: @item.StartDate.ToShortDateString()</small>
+                                                <small class="d-block text-muted">End: @item.EndDate.ToShortDateString()</small>
+                                            </td>
+                                            <td>
+                                                @if (item.Status == "Active")
+                                                {
+                                                    <span class="badge bg-success">Active</span>
+                                                }
+                                                else if (item.Status == "Pending Payment")
+                                                {
+                                                    <span class="badge bg-warning text-dark">Unpaid</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">@item.Status</span>
+                                                }
+                                            </td>
+                                            <td class="fw-bold">Rs. @item.TotalAmount</td>
+                                            <td>
+                                                @if (item.Status == "Pending Payment")
+                                                {
+                                                    <a href="@Url.Action("Gateway", "Payment", new { rentalId = item.RentalID })"
+                                                       class="btn btn-sm btn-success rounded-pill px-3 shadow-sm">
+                                                        Pay Now
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <a href="@Url.Action("Details", "Home", new { id = item.ProductID })"
+                                                       class="btn btn-sm btn-outline-dark rounded-pill">
+                                                        View
+                                                    </a>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

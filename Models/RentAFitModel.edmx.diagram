@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="a9049010a7934ca0a2c171c5930eb02f" Name="Diagram1" ZoomLevel="54">
+        <EntityTypeShape EntityType="RentAFitDBModel.Category" Width="1.5" PointX="0.75" PointY="0.75" />
+        <EntityTypeShape EntityType="RentAFitDBModel.Payment" Width="1.5" PointX="7.5" PointY="8.125" />
+        <EntityTypeShape EntityType="RentAFitDBModel.Rental" Width="1.5" PointX="5.25" PointY="4" />
+        <EntityTypeShape EntityType="RentAFitDBModel.Review" Width="1.5" PointX="7.5" PointY="4.125" />
+        <EntityTypeShape EntityType="RentAFitDBModel.User" Width="1.5" PointX="0.75" PointY="3.875" />
+        <AssociationConnector Association="RentAFitDBModel.FK__Payments__Rental__5535A963" />
+        <AssociationConnector Association="RentAFitDBModel.FK__Rentals__RenterI__5070F446" />
+        <AssociationConnector Association="RentAFitDBModel.FK__Reviews__RentalI__59FA5E80" />
+        <AssociationConnector Association="RentAFitDBModel.FK__Reviews__RenterI__5AEE82B9" />
+        <EntityTypeShape EntityType="RentAFitDBModel.Dispute" Width="1.5" PointX="7.5" PointY="0.75" />
+        <AssociationConnector Association="RentAFitDBModel.FK__Disputes__Rental__7F2BE32F" />
+        <EntityTypeShape EntityType="RentAFitDBModel.Product" Width="1.5" PointX="3" PointY="1" />
+        <AssociationConnector Association="RentAFitDBModel.FK__Products__Catego__753864A1" />
+        <AssociationConnector Association="RentAFitDBModel.FK__Products__Lender__74444068" />
+        <AssociationConnector Association="RentAFitDBModel.FK__Rentals__Product__7BE56230" />
+        <AssociationConnector Association="RentAFitDBModel.FK__Reviews__Product__0662F0A3" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

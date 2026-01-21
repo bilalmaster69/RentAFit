@@ -1,0 +1,66 @@
+﻿@{
+    ViewBag.Title = "Secure Payment";
+    var rental = ViewBag.Rental as RentAFit.Models.Rental;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-dark text-white p-4">
+                    <h4 class="mb-0"><i class="fas fa-lock me-2"></i> Secure Checkout</h4>
+                </div>
+                <div class="card-body p-4">
+
+                    <div class="alert alert-info d-flex align-items-center mb-4">
+                        <i class="fas fa-info-circle fa-2x me-3"></i>
+                        <div>
+                            <small class="text-uppercase fw-bold">Total to Pay</small>
+                            <div class="fs-4 fw-bold">Rs. @rental.TotalAmount</div>
+                        </div>
+                    </div>
+
+                    @using (Html.BeginForm("Process", "Payment", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="rentalId" value="@rental.RentalID" />
+
+                        <div class="mb-3">
+                            <label class="form-label small text-muted text-uppercase fw-bold">Cardholder Name</label>
+                            <input type="text" name="CardHolder" class="form-control form-control-lg" placeholder="e.g. Ali Khan" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small text-muted text-uppercase fw-bold">Card Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="far fa-credit-card"></i></span>
+                                <input type="text" name="CardNumber" class="form-control form-control-lg" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label class="form-label small text-muted text-uppercase fw-bold">Expiry</label>
+                                <input type="text" class="form-control form-control-lg" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label class="form-label small text-muted text-uppercase fw-bold">CVV</label>
+                                <input type="password" class="form-control form-control-lg" placeholder="123" maxlength="3" required>
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-success btn-lg py-3 fw-bold">
+                                Pay Rs. @rental.TotalAmount
+                            </button>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <small class="text-muted"><i class="fas fa-shield-alt"></i> Payments are SSL encrypted.</small>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,118 @@
+﻿@{
+    ViewBag.Title = "About Us";
+}
+
+<div class="container-fluid p-0 mb-5">
+    <div class="position-relative d-flex align-items-center justify-content-center"
+         style="height: 60vh;
+                background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat fixed;">
+
+        <div class="position-absolute w-100 h-100"
+             style="background: linear-gradient(45deg, rgba(0,0,0,0.9), rgba(26,26,26,0.5));"></div>
+
+        <div class="container position-relative text-center text-white" style="z-index: 2;">
+            <span class="text-uppercase fw-bold text-warning mb-3 d-block" style="letter-spacing: 4px; font-size: 0.9rem;">The RentAFit Story</span>
+            <h1 class="display-2 fw-bold mb-4" style="font-family: 'Playfair Display', serif;">Redefining Fashion Ownership.</h1>
+            <p class="lead text-white-50 mx-auto fs-4" style="max-width: 700px; font-weight: 300;">
+                Experience the freedom of a limitless wardrobe. We believe luxury should be accessible, sustainable, and circular.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5 pb-5">
+
+    <div class="row align-items-center mb-5 py-5">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="position-relative">
+                <div class="position-absolute border border-dark rounded-3" style="top: 20px; left: -20px; width: 100%; height: 100%; z-index: -1;"></div>
+                <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=2070&auto=format&fit=crop"
+                     class="img-fluid rounded-3 shadow-lg" alt="Fashion Story">
+            </div>
+        </div>
+        <div class="col-lg-5 offset-lg-1">
+            <h6 class="text-uppercase text-warning fw-bold mb-2" style="letter-spacing: 2px;">Who We Are</h6>
+            <h2 class="fw-bold mb-4" style="font-family: 'Playfair Display', serif; font-size: 2.5rem;">More Than Just a Rental Platform.</h2>
+            <p class="text-muted mb-4" style="line-height: 1.8;">
+                RentAFit started with a simple question: <strong>"Why spend thousands on a dress you'll only wear once?"</strong>
+            </p>
+            <p class="text-muted mb-4" style="line-height: 1.8;">
+                We connect fashion lovers who have premium wardrobes with people who want to look their best for special occasions. It is a community built on trust, style, and sustainability.
+            </p>
+
+            <div class="d-flex gap-5 mt-4 border-top pt-4">
+                <div>
+                    <h3 class="fw-bold display-6 mb-0">5K+</h3>
+                    <p class="small text-uppercase text-muted fw-bold">Active Users</p>
+                </div>
+                <div>
+                    <h3 class="fw-bold display-6 mb-0">12K+</h3>
+                    <p class="small text-uppercase text-muted fw-bold">Rentals</p>
+                </div>
+                <div>
+                    <h3 class="fw-bold display-6 mb-0">100%</h3>
+                    <p class="small text-uppercase text-muted fw-bold">Secure</p>
+                </div>
+            </div>
+        </div>
+    </div> <div class="row g-4 py-5">
+        <div class="col-md-4">
+            <div class="p-5 border rounded-3 h-100 text-center bg-white shadow-sm hover-lift">
+                <div class="mb-4">
+                    <span class="d-inline-flex align-items-center justify-content-center bg-dark text-white rounded-circle" style="width: 70px; height: 70px;">
+                        <i class="fas fa-leaf fa-2x"></i>
+                    </span>
+                </div>
+                <h4 class="fw-bold mb-3">Sustainable Future</h4>
+                <p class="text-muted">The fashion industry is a major polluter. Renting extends the lifecycle of luxury garments and reduces waste.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-5 border rounded-3 h-100 text-center bg-white shadow-sm hover-lift">
+                <div class="mb-4">
+                    <span class="d-inline-flex align-items-center justify-content-center bg-dark text-white rounded-circle" style="width: 70px; height: 70px;">
+                        <i class="fas fa-wallet fa-2x"></i>
+                    </span>
+                </div>
+                <h4 class="fw-bold mb-3">Smart Spending</h4>
+                <p class="text-muted">Access high-end brands like Armani and Gucci for 10% of the retail price. Look expensive, spend smart.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="p-5 border rounded-3 h-100 text-center bg-white shadow-sm hover-lift">
+                <div class="mb-4">
+                    <span class="d-inline-flex align-items-center justify-content-center bg-dark text-white rounded-circle" style="width: 70px; height: 70px;">
+                        <i class="fas fa-shield-alt fa-2x"></i>
+                    </span>
+                </div>
+                <h4 class="fw-bold mb-3">Verified Quality</h4>
+                <p class="text-muted">Every item is verified for authenticity and dry-cleaned before it reaches you. Quality is our promise.</p>
+            </div>
+        </div>
+    </div>
+</div> <div class="position-relative py-5">
+    <div class="position-absolute w-100 h-100 top-0 start-0 bg-dark" style="z-index: -1;"></div>
+    <div class="container py-5 text-center text-white">
+        <h2 class="fw-bold mb-3 display-5" style="font-family: 'Playfair Display', serif;">Ready to Upgrade Your Style?</h2>
+        <p class="lead text-white-50 mb-5">Join the fashion revolution today.</p>
+
+        <div class="d-flex justify-content-center gap-3">
+            <a href="@Url.Action("Register", "Account", new { role = "Renter" })" class="btn btn-light btn-lg rounded-pill px-5 fw-bold shadow">Start Renting</a>
+            <a href="@Url.Action("Register", "Account", new { role = "Lender" })" class="btn btn-outline-light btn-lg rounded-pill px-5">Become a Partner</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 1rem 3rem rgba(0,0,0,.1) !important;
+            border-color: #c9a55c !important;
+        }
+</style>

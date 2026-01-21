@@ -1,0 +1,39 @@
+﻿@model RentAFit.Models.Rental
+@{
+    ViewBag.Title = "Booking Confirmed";
+}
+
+<div class="container py-5 text-center">
+    <div class="card shadow-lg border-0 rounded-3 mx-auto" style="max-width: 600px;">
+        <div class="card-body p-5">
+            <div class="mb-4">
+                <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+            </div>
+            <h2 class="fw-bold mb-3">Booking Confirmed!</h2>
+            <p class="text-muted mb-4">Thank you for your order. Your rental request has been placed successfully.</p>
+
+            <div class="bg-light p-4 rounded-3 text-start mb-4">
+                <h5 class="fw-bold border-bottom pb-2 mb-3">Order Summary</h5>
+                <div class="row mb-2">
+                    <div class="col-6 text-muted">Item:</div>
+                    <div class="col-6 fw-bold">@(Model.Product != null ? Model.Product.Title : "Item Details")</div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-6 text-muted">Duration:</div>
+                    <div class="col-6">
+                        @Model.StartDate.ToShortDateString() <i class="fas fa-arrow-right mx-1 text-muted small"></i> @Model.EndDate.ToShortDateString()
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-6 text-muted text-uppercase fw-bold pt-3 border-top">Total Cost:</div>
+                    <div class="col-6 fs-5 fw-bold text-success pt-3 border-top">Rs. @Model.TotalAmount</div>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2">
+                <a href="@Url.Action("Dashboard", "Renter")" class="btn btn-dark btn-lg">Go to My Orders</a>
+                <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">Continue Shopping</a>
+            </div>
+        </div>
+    </div>
+</div>

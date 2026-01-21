@@ -1,0 +1,155 @@
+﻿@model RentAFit.Models.Product
+
+@{
+    ViewBag.Title = "List New Item";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-5" style="font-family: 'Playfair Display', serif;">List Your Item</h2>
+                <p class="text-muted">Turn your wardrobe into income. Fill in the details below.</p>
+            </div>
+
+            @using (Html.BeginForm("AddProduct", "Lender", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+
+                if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger shadow-sm border-0 rounded-3 mb-4">
+                        @Html.ValidationSummary(false, "", new { @class = "mb-0" })
+                    </div>
+                }
+
+                <div class="card border-0 shadow-sm rounded-3 mb-4">
+                    <div class="card-header bg-white py-3 border-0">
+                        <h5 class="fw-bold mb-0 text-dark"><i class="fas fa-tag me-2 text-warning"></i>Basic Details</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Title / Name</label>
+                                @Html.EditorFor(m => m.Title, new { htmlAttributes = new { @class = "form-control form-control-lg bg-light border-0", placeholder = "e.g. Black Velvet Tuxedo" } })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Category</label>
+                                @Html.DropDownList("CategoryID", null, "Select Category", new { @class = "form-select form-select-lg bg-light border-0" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Brand (Optional)</label>
+                                @Html.EditorFor(m => m.Brand, new { htmlAttributes = new { @class = "form-control form-control-lg bg-light border-0", placeholder = "Leave empty if unbranded" } })
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Description</label>
+                                @Html.TextAreaFor(m => m.Description, new { @class = "form-control bg-light border-0", rows = "4", placeholder = "Describe the fabric, texture, and occasion..." })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-3 mb-4">
+                    <div class="card-header bg-white py-3 border-0">
+                        <h5 class="fw-bold mb-0 text-dark"><i class="fas fa-ruler-combined me-2 text-warning"></i>Measurements & Fit</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Standard Size</label>
+                                @Html.DropDownListFor(m => m.Size, new SelectList(new[] { "XS", "S", "M", "L", "XL", "XXL" }), "Select Size", new { @class = "form-select form-select-lg bg-light border-0" })
+                            </div>
+
+                            <div class="col-md-2">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Shoulder (in)</label>
+                                @Html.EditorFor(m => m.ShoulderWidth, new { htmlAttributes = new { @class = "form-control bg-light border-0", placeholder = "18" } })
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Chest (in)</label>
+                                @Html.EditorFor(m => m.ChestSize, new { htmlAttributes = new { @class = "form-control bg-light border-0", placeholder = "40" } })
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Sleeve (in)</label>
+                                @Html.EditorFor(m => m.SleeveSize, new { htmlAttributes = new { @class = "form-control bg-light border-0", placeholder = "25" } })
+                            </div>
+                            <div class="col-md-2">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Length (in)</label>
+                                @Html.EditorFor(m => m.Length, new { htmlAttributes = new { @class = "form-control bg-light border-0", placeholder = "42" } })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-3 mb-4">
+                    <div class="card-header bg-white py-3 border-0">
+                        <h5 class="fw-bold mb-0 text-dark"><i class="fas fa-star-half-alt me-2 text-warning"></i>Condition</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Item Condition</label>
+                                @Html.DropDownListFor(m => m.Condition, new SelectList(new[] { "New with Tags", "Like New", "Slightly Used", "Visible Wear", "Damaged/Torn" }), "Select Condition", new { @class = "form-select form-select-lg bg-light border-0" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Color</label>
+                                @Html.EditorFor(m => m.Color, new { htmlAttributes = new { @class = "form-control form-control-lg bg-light border-0", placeholder = "e.g. Navy Blue" } })
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Damage Details (If any)</label>
+                                @Html.TextAreaFor(m => m.DamageDescription, new { @class = "form-control bg-light border-0", rows = "2", placeholder = "If you selected 'Damaged' or 'Visible Wear', please describe the stains or tears here..." })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-3 mb-4">
+                    <div class="card-header bg-white py-3 border-0">
+                        <h5 class="fw-bold mb-0 text-dark"><i class="fas fa-camera me-2 text-warning"></i>Photos</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="alert alert-info small">
+                            <i class="fas fa-info-circle me-2"></i><strong>Photo Instructions:</strong> Upload 2-3 clear images. Ensure good lighting. If the item has stains or damage, <strong>you must upload a close-up photo of that area.</strong>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-uppercase text-muted">Upload Images (Max 3)</label>
+                            <input type="file" name="files" class="form-control form-control-lg" multiple accept="image/*" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-3 mb-4 border-start border-5 border-success">
+                    <div class="card-header bg-white py-3 border-0">
+                        <h5 class="fw-bold mb-0 text-dark"><i class="fas fa-money-bill-wave me-2 text-success"></i>Pricing & Value</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Daily Rent (Rs)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-0">Rs.</span>
+                                    @Html.EditorFor(m => m.PricePerDay, new { htmlAttributes = new { @class = "form-control form-control-lg bg-light border-0", placeholder = "5000" } })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small text-uppercase text-muted">Original Retail Price (Rs)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-0">Rs.</span>
+                                    @Html.EditorFor(m => m.RetailPrice, new { htmlAttributes = new { @class = "form-control form-control-lg bg-light border-0", placeholder = "150000" } })
+                                </div>
+                                <div class="form-text small mt-2">
+                                    <i class="fas fa-info-circle text-success"></i> The renter will deposit this full amount. We deduct the rent and refund the rest upon return.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 mb-5">
+                    <button type="submit" class="btn btn-dark btn-lg py-3 fw-bold rounded-pill shadow-lg">List Item Now</button>
+                    <a href="@Url.Action("Dashboard", "Lender")" class="btn btn-link text-muted text-decoration-none">Cancel</a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

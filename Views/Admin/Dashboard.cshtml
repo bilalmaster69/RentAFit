@@ -1,0 +1,295 @@
+﻿@model IEnumerable<RentAFit.Models.Product>
+
+@{
+    ViewBag.Title = "Admin Portal";
+    var disputes = ViewBag.RecentDisputes as IEnumerable<RentAFit.Models.Dispute>;
+}
+
+<style>
+    .admin-header {
+        background: #111; 
+        color: white;
+        padding: 50px 0;
+        margin-bottom: 40px;
+        border-bottom: 4px solid #c9a55c;
+    }
+
+    .kpi-card {
+        background: white;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            border-color: #c9a55c;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: #c9a55c;
+        }
+
+    .kpi-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #888;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .kpi-value {
+        font-family: 'Playfair Display', serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #111;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        border: 1px solid #eee;
+        overflow: hidden;
+    }
+
+    .table-header {
+        background: #fff;
+        padding: 20px 30px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .status-badge {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 5px 12px;
+        border-radius: 30px;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .btn-action {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+        border: none;
+    }
+
+    .btn-approve {
+        background: #d4edda;
+        color: #155724;
+    }
+
+        .btn-approve:hover {
+            background: #c3e6cb;
+            transform: scale(1.1);
+        }
+
+    .btn-reject {
+        background: #f8d7da;
+        color: #721c24;
+    }
+
+        .btn-reject:hover {
+            background: #f5c6cb;
+            transform: scale(1.1);
+        }
+</style>
+
+<div class="container-fluid px-0">
+    <div class="admin-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="fw-bold mb-2" style="font-family: 'Playfair Display', serif;">Admin Dashboard</h2>
+                    <p class="text-white-50 mb-0" style="letter-spacing: 1px;">Overview of RentAFit platform performance.</p>
+                </div>
+                <div>
+                    <span class="badge bg-white text-dark px-3 py-2 rounded-pill fw-bold">
+                        <i class="fas fa-shield-alt text-warning me-1"></i> Admin Access
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5">
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-label">Platform Revenue</div>
+                <div class="kpi-value">Rs. @(ViewBag.PlatformRevenue != null ? Convert.ToDecimal(ViewBag.PlatformRevenue).ToString("N0") : "0")</div>
+                <small class="text-muted"><i class="fas fa-coins text-warning me-1"></i> Total Volume: Rs. @(ViewBag.TotalVolume != null ? Convert.ToDecimal(ViewBag.TotalVolume).ToString("N0") : "0")</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-label">Pending Reviews</div>
+                <div class="kpi-value">@ViewBag.PendingProducts</div>
+                <small class="text-danger fw-bold"><i class="fas fa-clock me-1"></i> Action Required</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-label">Active Rentals</div>
+                <div class="kpi-value">@ViewBag.ActiveRentals</div>
+                <small class="text-success"><i class="fas fa-check-circle me-1"></i> Currently Live</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="kpi-card">
+                <div class="kpi-label">Total Users</div>
+                <div class="kpi-value">@ViewBag.TotalUsers</div>
+                <small class="text-muted"><i class="fas fa-users me-1"></i> Community Size</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="table-container mb-4">
+                <div class="table-header">
+                    <h5 class="fw-bold mb-0" style="font-family: 'Playfair Display', serif;">Pending Product Approvals</h5>
+                    <a href="@Url.Action("Products", "Admin")" class="btn btn-sm btn-dark rounded-pill px-3">View All</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="bg-light text-muted small text-uppercase">
+                            <tr>
+                                <th class="ps-4">Item Details</th>
+                                <th>Lender</th>
+                                <th>Price/Day</th>
+                                <th>Status</th>
+                                <th class="text-end pe-4">Decision</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (!Model.Any())
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center py-5">
+                                        <i class="fas fa-clipboard-check fa-3x text-muted opacity-25 mb-3"></i>
+                                        <p class="text-muted fw-bold">All caught up! No pending listings.</p>
+                                    </td>
+                                </tr>
+                            }
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex align-items-center">
+                                            <img src="@Url.Content(string.IsNullOrEmpty(item.ImageURL) ? "~/Content/Images/default.jpg" : item.ImageURL)"
+                                                 style="width: 50px; height: 50px; border-radius: 8px; object-fit: cover;" class="me-3 shadow-sm">
+                                            <div>
+                                                <div class="fw-bold text-dark">@item.Title</div>
+                                                <small class="text-muted">@item.Brand • @item.Size</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold text-dark">@item.User.FullName</div>
+                                        <small class="text-muted">@item.User.City</small>
+                                    </td>
+                                    <td class="fw-bold text-dark">Rs. @item.PricePerDay</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td class="text-end pe-4">
+                                        @using (Html.BeginForm("ReviewProduct", "Admin", FormMethod.Post, new { @class = "d-flex justify-content-end gap-2" }))
+                                        {
+                                            @Html.Hidden("productId", item.ProductID)
+
+                                            <button type="submit" name="decision" value="Approve" class="btn-action btn-approve shadow-sm" title="Approve">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button type="submit" name="decision" value="Reject" class="btn-action btn-reject shadow-sm" title="Reject">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="table-container mb-4">
+                <div class="table-header bg-danger bg-opacity-10">
+                    <h5 class="fw-bold mb-0 text-danger" style="font-family: 'Playfair Display', serif;">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Open Disputes
+                    </h5>
+                </div>
+                <div class="p-4">
+                    @if (disputes == null || !disputes.Any())
+                    {
+                        <div class="text-center text-muted py-2">
+                            <i class="fas fa-shield-alt fa-2x mb-2 text-success opacity-50"></i>
+                            <p class="mb-0 fw-bold small">No active disputes.</p>
+                            <small>Platform is running smoothly.</small>
+                        </div>
+                    }
+                    else
+                    {
+                        <ul class="list-unstyled mb-0">
+                            @foreach (var d in disputes)
+                            {
+                                <li class="mb-3 border-bottom pb-2">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="fw-bold text-dark">Order #@d.RentalID</span>
+                                        <span class="badge bg-danger">Open</span>
+                                    </div>
+                                    <p class="small text-muted mb-0 text-truncate">@d.Description</p>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h5 class="fw-bold mb-0" style="font-family: 'Playfair Display', serif;">Management</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="@Url.Action("Users", "Admin")" class="list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center">
+                        <div><i class="fas fa-users me-3 text-muted"></i> View All Users</div>
+                        <i class="fas fa-chevron-right small text-muted"></i>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action py-3 d-flex justify-content-between align-items-center">
+                        <div><i class="fas fa-file-invoice-dollar me-3 text-muted"></i> Transaction History</div>
+                        <i class="fas fa-chevron-right small text-muted"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
